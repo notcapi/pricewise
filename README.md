@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PriceWise
 
-## Getting Started
+Aplicación Next.js para inteligencia de precios: metabúsqueda responsable, scraping con Playwright/Cheerio, normalización de fichas y comparador visual con exportaciones a CSV, JSON y Excel. Permite seleccionar el país objetivo (ES, MX, US) para limitar dominios, idioma y moneda durante el scraping.
 
-First, run the development server:
+## Scripts
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `npm run dev` — arranca la API y la UI con Turbopack.
+- `npm run build` — genera el bundle optimizado.
+- `npm run start` — sirve la build en modo producción.
+- `npm run lint` — ejecuta eslint con la configuración del proyecto.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configuración inicial
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clona este repositorio y duplica el archivo `.env.example` a `.env.local` ajustando credenciales y límites.
+2. Lanza `npm install` para resolver dependencias (Playwright, exceljs, chart.js, etc.).
+3. Si necesitas scraping con JavaScript dinámico, instala los binarios de Playwright con `npx playwright install`.
+4. Ejecuta `npm run dev` y abre `http://localhost:3000`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estructura relevante
 
-## Learn More
+- `src/app` — rutas App Router (API de búsqueda, progreso SSE y exportación).
+- `src/components/pricewise` — UI especializada (tabla comparativa, modal de exportación, gráfico histórico).
+- `src/hooks/use-scrape-job.ts` — control del ciclo de vida del scraping y exportaciones.
+- `src/lib/pricewise` — normalización de productos, tipos y utilidades de export.
+- `src/lib/export` — generadores CSV/JSON/Excel.
+- `src/lib/pricewise/markets.ts` — mercados soportados (dominios, idioma y moneda).
+- `docs/PRICEWISE.md` — documentación funcional y técnica extendida.
 
-To learn more about Next.js, take a look at the following resources:
+## Exportaciones
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- UI: botón «Exportar» abre un modal con los formatos `csv`, `json` y `excel`.
+- API: `POST /api/pricewise/export` con body `{ jobId, format }` devuelve el archivo solicitado.
+- Excel utiliza `exceljs` para aplicar formato, autoajuste de columnas y destacar el mejor precio por producto.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notas legales
 
-## Deploy on Vercel
+PriceWise respeta `robots.txt`, rota user-agents y permite fijar demoras entre peticiones. Usa esta herramienta solo con fines educativos/internos y valida los términos de servicio de cada e-commerce antes de automatizar.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para detalles adicionales (mercados soportados, estructura de base de datos, adaptadores y guías de exportación) consulta `docs/PRICEWISE.md`.
